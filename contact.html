@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<form action="https://formsubmit.co/fatimaali5233@gmail.com" method="post"></form>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Noir & Edge – Premium Barber</title>F
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+ 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Find Us</div>
+  <h2 class="section-title reveal">Get in <em>Touch</em></h2>
+  <p class="section-sub reveal">Walk in, call ahead, or drop us a message on WhatsApp — we're always ready.</p>
+  <div class="contact-layout">
+    <div class="contact-map reveal">
+      <div class="map-pin">📍</div>
+      <div>Jinnah Road, Quetta</div>
+      <div style="font-size:0.65rem;opacity:0.5;margin-top:0.3rem">Replace this with an embedded Google Map iframe</div>
+    </div>
+    <div class="contact-details reveal">
+      <div class="c-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label">Address</div>
+          <div class="c-val">Shop 14, Jinnah Road<br>Quetta, Balochistan</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-label">Phone &amp; WhatsApp</div>
+          <div class="c-val">+92 300 1234567</div>
+          <button class="whatsapp-btn" id="waBtn">💬 Chat on WhatsApp</button>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">🕐</div>
+        <div>
+          <div class="c-label">Opening Hours</div>
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>10:00 – 21:00</td></tr>
+            <tr><td>Saturday</td><td>09:00 – 22:00</td></tr>
+            <tr><td>Sunday</td><td>11:00 – 20:00</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Noir &amp; Edge</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#book">Book</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#offers">Offers</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Noir &amp; Edge. All rights reserved.</div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <div class="modal-title">Booking Confirmed!</div>
+    <div class="modal-text" id="modalText">Your appointment has been submitted. We will contact you shortly to confirm your slot.</div>
+    <button class="modal-close" id="modalClose">Close</button>
+  </div>
+</div>
+
+<script>
+  // Smooth nav link close on mobile
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Booking form
+  const modal      = document.getElementById('modal');
+  const modalClose = document.getElementById('modalClose');
+  const modalText  = document.getElementById('modalText');
+
+  document.getElementById('bookBtn').addEventListener('click', () => {
+    const name    = document.getElementById('fname').value.trim();
+    const phone   = document.getElementById('fphone').value.trim();
+    const service = document.getElementById('fservice').value;
+    const date    = document.getElementById('fdate').value;
+    const time    = document.getElementById('ftime').value;
+
+    if (!name || !phone || !service || !date) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    modalText.textContent = `Thank you, ${name}! Your ${service.split('—')[0].trim()} is booked for ${date} at ${time}. We'll confirm via ${phone}.`;
+    modal.classList.add('active');
+  });
+
+  modalClose.addEventListener('click', () => modal.classList.remove('active'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+  // WhatsApp button
+  document.getElementById('waBtn').addEventListener('click', () => {
+    window.open('https://wa.me/923001234567?text=Hello!%20I%20would%20like%20to%20book%20an%20appointment.', '_blank');
+  });
+
+  // Navbar shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nb = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nb.style.padding = '0.7rem 4rem';
+    } else {
+      nb.style.padding = '1.1rem 4rem';
+    }
+  });
+</script>
+</body>
+
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Customer_Service"
+  agent-id="4a68221a-84cf-4d96-a1df-f0016f8dda7d"
+  language-code="en"
+></df-messenger>
+
+
+
+</html>
